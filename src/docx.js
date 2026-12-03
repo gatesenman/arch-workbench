@@ -37,6 +37,8 @@
     out.push(p(`工程名称：${meta.project || '—'}　　工程编号：${meta.code || '—'}　　阶段：${meta.stage || '—'}`, 'Normal'));
     out.push(p(`编制：建筑师专属工作台　　日期：${meta.date || ''}`, 'Normal'));
     out.push(p(''));
+    // 表格行切分：支持 \\| 转义，末尾缺少竖线时不丢最后一列
+    const splitRow = line => line.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '').split(/(?<!\\)\|/).map(c => c.replace(/\\\|/g, '|'));
     let inTable = false, rows = [];
     const flushTable = () => {
       if (!rows.length) return;
@@ -49,9 +51,9 @@
     for (const line of lines) {
       if (/^\s*\|/.test(line)) {
         if (/^\s*\|?\s*:?-{3,}/.test(line.replace(/\|/g, '|'))) continue;
-        rows.push(line.split('|').slice(1, -1)); inTable = true; continue;
+        rows.push(splitRow(line)); inTable = true; continue;
       } else if (inTable) flushTable();
-      if (/^###\s+/.test(line)) out.push(p(line.replace(/^###\s+/, ''), 'Heading3'));
+      if (/^#{3,6}\s+/.test(line)) out.push(p(line.replace(/^#{3,6}\s+/, ''), 'Heading3'));
       else if (/^##\s+/.test(line)) out.push(p(line.replace(/^##\s+/, ''), 'Heading2'));
       else if (/^#\s+/.test(line)) out.push(p(line.replace(/^#\s+/, ''), 'Heading1'));
       else if (/^>\s*/.test(line)) out.push(p(line.replace(/^>\s*/, ''), 'Quote'));
