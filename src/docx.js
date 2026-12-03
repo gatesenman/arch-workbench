@@ -1,6 +1,7 @@
 /* 最小 OOXML .docx 导出（院标页眉 + Markdown 粗转 Word XML） */
 (function (root, factory) { const m = factory(); if (typeof module === 'object' && module.exports) module.exports = m; else root.AW_DOCX = m; })(typeof self !== 'undefined' ? self : globalThis, function () {
-  const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  // 先剔除 XML 1.0 不允许的控制字符（模型输出/粘贴文本偶有混入），否则 Word 提示文件损坏
+  const esc = s => String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   function crc32(buf) { let c = ~0; for (let i = 0; i < buf.length; i++) { c ^= buf[i]; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1)); } return ~c >>> 0; }
   function u16(n) { return new Uint8Array([n & 255, (n >>> 8) & 255]); }
   function u32(n) { return new Uint8Array([n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]); }
