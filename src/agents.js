@@ -8,7 +8,7 @@
 
   const STAGES = ['方案设计', '初步设计', '施工图设计', '施工配合', '竣工'];
   const BUILD_TYPES = ['住宅', '办公', '商业', '酒店', '中小学校', '医院', '文化场馆', '工业厂房'];
-  const CLIMATES = ['Ⅰ 严寒地区', 'Ⅱ 寒冷地区', 'Ⅲ 夏热冬冷地区', 'Ⅳ 夏热冬暖地区', 'Ⅴ 温和地区'];
+  const CLIMATES = ['Ⅰ 严寒地区', 'Ⅱ 寒冷地区', 'Ⅲ 夏热冬冷地区', 'Ⅳ 夏热冬暖地区', 'Ⅴ 温和地区', 'Ⅵ 青藏高原严寒地区', 'Ⅶ 西北严寒干燥地区'];
   /* 地上建安单方基准（元/㎡，示意，二线城市标准型） */
   const COST_BASE = { '住宅': 3300, '办公': 4300, '商业': 4800, '酒店': 6500, '中小学校': 3900, '医院': 6800, '文化场馆': 7200, '工业厂房': 2500 };
   let UNDERGROUND_BASE = 5200;
@@ -17,8 +17,9 @@
 
   /* ---------------- 日照（GB 50180-2018 表 4.0.9，住宅） ---------------- */
   function sunlightStandard(climate, citySize) {
+    // GB 50180-2018 表 4.0.9：Ⅰ、Ⅱ、Ⅲ、Ⅶ 同一档；Ⅴ、Ⅵ 为冬至日 1h
     const c = String(climate || '').charAt(0); const big = citySize !== '中小城市';
-    if ('ⅠⅡⅢ'.includes(c)) return big ? { day: '大寒日', hours: 2 } : { day: '大寒日', hours: 3 };
+    if ('ⅠⅡⅢⅦ'.includes(c)) return big ? { day: '大寒日', hours: 2 } : { day: '大寒日', hours: 3 };
     if (c === 'Ⅳ') return big ? { day: '大寒日', hours: 3 } : { day: '冬至日', hours: 1 };
     return { day: '冬至日', hours: 1 };
   }
