@@ -260,12 +260,14 @@
   const REVIEW_LEVELS = ['校对', '审核', '审定'];
   function recordNo(kind, rec, list) {
     const pad = n => String(n).padStart(3, '0');
+    // 取同前缀已有编号的最大序号 +1：删除中间记录后不会再生成重复编号
+    const next = (pre, items) => { let mx = 0; for (const x of items) { const m = String(x.no || '').match(/-(\d+)$/); if (m && String(x.no).startsWith(pre + '-')) mx = Math.max(mx, parseInt(m[1], 10)); } return pad(Math.max(mx, items.length) + 1); };
     if (kind === 'change') {
       const isBG = rec.form === '设计变更单'; const pre = isBG ? `SJBG-${DISCIPLINES[rec.discipline] ? DISCIPLINES[rec.discipline][0] : '建'}` : 'JSHD';
-      return `${pre}-${pad(list.filter(x => x.form === rec.form && (!isBG || x.discipline === rec.discipline)).length + 1)}`;
+      return `${pre}-${next(pre, list.filter(x => x.form === rec.form && (!isBG || x.discipline === rec.discipline)))}`;
     }
-    if (kind === 'service') return `XCFW-${pad(list.length + 1)}`;
-    if (kind === 'review') return `JS-${pad(list.length + 1)}`;
+    if (kind === 'service') return `XCFW-${next('XCFW', list)}`;
+    if (kind === 'review') return `JS-${next('JS', list)}`;
     return pad(list.length + 1);
   }
 
