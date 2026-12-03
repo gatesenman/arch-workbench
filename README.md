@@ -1,87 +1,56 @@
 # ArchWorkbench
 
-**2.7.1** · 建筑师专属工作台：用 AI 智能体覆盖方案设计、初步设计、施工图到竣工的全流程。
+**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md)
 
-## 界面截图
+AI workbench for architects across the design lifecycle
 
-![项目总览](docs/screenshots/01.png)
+**2.7.1** · A workbench for architects: AI agents cover the full flow from concept and schematic design through construction documents and closeout.
 
-*项目总览 / Project overview*
+*Project overview*
 
-![智能体菜单](docs/screenshots/02.png)
+*Agent menu*
 
-*智能体菜单 / Agent menu*
+*New project / overview*
 
-![新建项目 / 项目总览](docs/screenshots/03.png)
+*Design brief*
 
-*新建项目 / 项目总览 / New project / overview*
-
-![设计任务书](docs/screenshots/04.png)
-
-*设计任务书 / Design brief*
-
-## 功能特性
-
-- 按建筑设计阶段组织智能体：方案设计、初步设计、施工图、施工配合、竣工验收。
-- 项目总览、阶段时间线、属性面板与命令面板；数据保存在本机。
-- 可离线模拟运行；可选接入 LLM 进行生成与校核。
-- 支持导出 Word 等成果，并可用 Playwright 做端到端测试与截图。
-
-## 技术栈
+- Agents organized by design phase: schematic design, design development, construction documents, site support, and closeout.
+- Project overview, phase timeline, property panel, and command palette; data stays local.
+- Offline simulation mode, with optional LLM generation and review.
+- Export to Word and similar artifacts; Playwright e2e tests can capture screenshots.
 
 - Electron
 - JavaScript
-- Playwright（e2e）
+- Playwright (e2e)
 
-## 从源码运行
-
-源码在仓库根目录（`package.json` 与 `src/main.js`）。本仓库不包含安装包。
+Source is at the repository root (`package.json` and `src/main.js`). This repository does not include installers.
 
 ```bash
 npm install
-npm start            # Electron 桌面端
-# 仅预览渲染进程：
+npm start            # Electron desktop app
 npm run preview      # http://localhost:5173
 npm test             # Playwright
 ```
-## 文档
 
-- [源码与脚本](package.json)
-
-
-## 贡献
-
-欢迎通过 Issue 和 Pull Request 参与，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。参与时请遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
-
-## 许可证
-
-`package.json` 声明为 MIT。仓库根目录未附带 LICENSE 文件。
-
----
-
-## English
-
-# ArchWorkbench
-
-**2.7.1** · A workbench for architects: AI agents cover the full flow from concept and schematic design through construction documents and closeout.
+- [Source and scripts](package.json)
 
 ## Screenshots
 
 ![Project overview](docs/screenshots/01.png)
 
-*项目总览 / Project overview*
+*Project overview*
 
 ![Agent menu](docs/screenshots/02.png)
 
-*智能体菜单 / Agent menu*
+*Agent menu*
 
 ![New project / overview](docs/screenshots/03.png)
 
-*新建项目 / 项目总览 / New project / overview*
+*New project / overview*
 
 ![Design brief](docs/screenshots/04.png)
 
-*设计任务书 / Design brief*
+*Design brief*
 
 ## Features
 
@@ -90,32 +59,34 @@ npm test             # Playwright
 - Offline simulation mode, with optional LLM generation and review.
 - Export to Word and similar artifacts; Playwright e2e tests can capture screenshots.
 
-## Tech stack
+## Requirements
 
 - Electron
 - JavaScript
 - Playwright（e2e）
 
-## Getting started
+## Installation
 
 Source is at the repository root (`package.json` and `src/main.js`). This repository does not include installers.
 
 ```bash
 npm install
 npm start            # Electron desktop app
-# Renderer-only preview:
-npm run preview      # http://localhost:5173
-npm test             # Playwright
-```
-## Documentation
 
-- [源码与脚本](package.json)
+## Tech stack
 
+- Electron
+- JavaScript
+- Playwright（e2e）
 
 ## Contributing
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Please report vulnerabilities privately via [SECURITY.md](SECURITY.md). This project follows [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Please report security issues privately as described in [SECURITY.md](SECURITY.md), and follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) when participating.
+
+## Security
+
+Please report vulnerabilities privately via [GitHub Security Advisories](https://github.com/gatesenman/arch-workbench/security/advisories/new). Do not open public issues for security reports. See [SECURITY.md](SECURITY.md).
 
 ## License
 
-`package.json` declares MIT. There is no LICENSE file at the repository root.
+This project is licensed under the MIT license. See the [LICENSE](LICENSE) file for details.
