@@ -32,7 +32,21 @@
   }
   function ctx(p, uptoId) { return AW.buildContext(p) + (digest(p, uptoId) ? '\n\n' + digest(p, uptoId) : ''); }
 
-  function parseJSON(t) { const s = String(t || '').replace(/```(json)?/g, ''); const i = s.indexOf('{'), j = s.lastIndexOf('}'); if (i < 0 || j < i) throw new Error('模型未返回 JSON'); return JSON.parse(s.slice(i, j + 1)); }
+  /* 取第一个能解析的完整 JSON 对象：字符串感知的括号配对，说明文字里的 {…} 或围栏标记不会干扰 */
+  function parseJSON(t) {
+    const raw = String(t || '').replace(/^\uFEFF/, '');
+    for (let a = raw.indexOf('{'); a >= 0; a = raw.indexOf('{', a + 1)) {
+      let depth = 0, inStr = false, end = -1;
+      for (let k = a; k < raw.length; k++) {
+        const ch = raw[k];
+        if (inStr) { if (ch === '\\') k++; else if (ch === '"') inStr = false; continue; }
+        if (ch === '"') inStr = true; else if (ch === '{') depth++; else if (ch === '}' && --depth === 0) { end = k; break; }
+      }
+      if (end < 0) continue;
+      try { const v = JSON.parse(raw.slice(a, end + 1)); if (v && typeof v === 'object') return v; } catch (e) { /* 试下一个起点 */ }
+    }
+    throw new Error('模型未返回 JSON');
+  }
   async function callJSON(settings, messages, opts = {}) {
     const t = await AW.callLLM({ ...settings, maxTokens: opts.maxTokens || 2500, temperature: 0.2 }, { messages, stream: opts.stream !== false && settings.stream !== false, onDelta: opts.onDelta, signal: opts.signal, fetchImpl: opts.fetchImpl });
     return parseJSON(t);

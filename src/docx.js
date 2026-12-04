@@ -1,6 +1,7 @@
 /* 最小 OOXML .docx 导出（院标页眉 + Markdown 粗转 Word XML） */
 (function (root, factory) { const m = factory(); if (typeof module === 'object' && module.exports) module.exports = m; else root.AW_DOCX = m; })(typeof self !== 'undefined' ? self : globalThis, function () {
-  const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  // 先剔除 XML 1.0 不允许的控制字符（模型输出/粘贴文本偶有混入），否则 Word 提示文件损坏
+  const esc = s => String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   function crc32(buf) { let c = ~0; for (let i = 0; i < buf.length; i++) { c ^= buf[i]; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1)); } return ~c >>> 0; }
   function u16(n) { return new Uint8Array([n & 255, (n >>> 8) & 255]); }
   function u32(n) { return new Uint8Array([n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]); }
@@ -36,6 +37,8 @@
     out.push(p(`工程名称：${meta.project || '—'}　　工程编号：${meta.code || '—'}　　阶段：${meta.stage || '—'}`, 'Normal'));
     out.push(p(`编制：建筑师专属工作台　　日期：${meta.date || ''}`, 'Normal'));
     out.push(p(''));
+    // 表格行切分：支持 \\| 转义，末尾缺少竖线时不丢最后一列
+    const splitRow = line => line.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '').split(/(?<!\\)\|/).map(c => c.replace(/\\\|/g, '|'));
     let inTable = false, rows = [];
     const flushTable = () => {
       if (!rows.length) return;
@@ -48,9 +51,9 @@
     for (const line of lines) {
       if (/^\s*\|/.test(line)) {
         if (/^\s*\|?\s*:?-{3,}/.test(line.replace(/\|/g, '|'))) continue;
-        rows.push(line.split('|').slice(1, -1)); inTable = true; continue;
+        rows.push(splitRow(line)); inTable = true; continue;
       } else if (inTable) flushTable();
-      if (/^###\s+/.test(line)) out.push(p(line.replace(/^###\s+/, ''), 'Heading3'));
+      if (/^#{3,6}\s+/.test(line)) out.push(p(line.replace(/^#{3,6}\s+/, ''), 'Heading3'));
       else if (/^##\s+/.test(line)) out.push(p(line.replace(/^##\s+/, ''), 'Heading2'));
       else if (/^#\s+/.test(line)) out.push(p(line.replace(/^#\s+/, ''), 'Heading1'));
       else if (/^>\s*/.test(line)) out.push(p(line.replace(/^>\s*/, ''), 'Quote'));
