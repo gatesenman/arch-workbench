@@ -73,6 +73,8 @@ O código está na raiz do repositório (`package.json` e `src/main.js`). Este r
 npm install
 npm start            # aplicação de ambiente de trabalho Electron
 
+```
+
 ## Stack tecnológica
 
 - Electron

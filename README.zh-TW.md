@@ -77,6 +77,8 @@ npm test             # Playwright
 npm install
 npm start            # Electron 桌面端
 
+```
+
 ## 技術棧
 
 - Electron

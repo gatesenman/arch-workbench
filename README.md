@@ -73,6 +73,8 @@ Source is at the repository root (`package.json` and `src/main.js`). This reposi
 npm install
 npm start            # Electron desktop app
 
+```
+
 ## Tech stack
 
 - Electron
