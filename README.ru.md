@@ -73,6 +73,8 @@ npm test             # Playwright
 npm install
 npm start            # настольное приложение Electron
 
+```
+
 ## Технологии
 
 - Electron

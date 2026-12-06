@@ -73,6 +73,8 @@ Les sources sont à la racine du dépôt (`package.json` et `src/main.js`). Ce d
 npm install
 npm start            # application bureau Electron
 
+```
+
 ## Pile technique
 
 - Electron

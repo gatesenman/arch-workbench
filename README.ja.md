@@ -73,6 +73,8 @@ npm test             # Playwright
 npm install
 npm start            # Electron デスクトップアプリ
 
+```
+
 ## 技術スタック
 
 - Electron

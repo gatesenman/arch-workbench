@@ -73,6 +73,8 @@ Der Quellcode liegt im Wurzelverzeichnis des Repositories (`package.json` und `s
 npm install
 npm start            # Electron-Desktop-App
 
+```
+
 ## Technik
 
 - Electron
