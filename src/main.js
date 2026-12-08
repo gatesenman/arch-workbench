@@ -38,3 +38,23 @@ ipcMain.on('win', (e, a) => {
 app.setAppUserModelId('com.grokbot.archworkbench');
 app.whenReady().then(createWindow);
 app.on('window-all-closed', () => app.quit());
+
+/* gatesenman: version-check + online-update + copyright */
+try {
+  const __gsu = require("./gatesenmanUpdateBridge.cjs");
+  const __electron = require('electron');
+  const __pkg = require("../package.json");
+  __gsu.registerGatesenmanUpdates({
+    app: __electron.app,
+    Menu: __electron.Menu,
+    dialog: __electron.dialog,
+    shell: __electron.shell,
+    ipcMain: __electron.ipcMain,
+    owner: 'gatesenman',
+    repo: "arch-workbench",
+    productName: __pkg.productName || __pkg.name || "arch-workbench",
+  });
+} catch (e) {
+  console.warn('[gatesenman-update] bridge failed', e);
+}
+
